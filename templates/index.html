@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block main %}
+<div class="hero">
+  <p class="hero-label">Katalog</p>
+  <h1 class="hero-title">Barcha <span>mashinalar</span> </h1>
+</div>
+
+<div class="main-grid">
+
+  <aside class="brands-panel">
+    <div class="section-header">
+      <span class="section-title">Brendlar</span>
+    </div>
+    <div class="brand-list">
+
+      <a href="/" class="brand-item active">
+        <span class="brand-item-name">Hammasi</span>
+      </a>
+      {% for brand in brands %}
+      <a href="{% url 'filter' brand.id %}" class="brand-item">
+        <span class="brand-item-name">{{ brand.name }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </aside>
+
+  <section>
+    <div class="section-header">
+      <span class="section-title">Barcha mashinalar</span>
+    </div>
+
+    <div class="cars-grid">
+        
+        {% for car in cars %}
+            <div class="car-card">
+                <div class="car-thumb-placeholder">
+                <img src="{{ car.image.url }}" alt="" style="width: 100%; background-position: center;">
+                </div>
+                <div class="car-body">
+                <span class="car-brand-tag">{{ car.name }}</span>
+                <p class="car-name">{{ car.brend }}</p>
+                <div class="car-colour-row">
+                    <span class="colour-label">{{ car.colour }}</span>
+                </div>
+                <a href="{% url 'detail' car.id %}" class="detail-btn">Batafsil</a>
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
+  </section>
+
+</div>
+{% endblock main %}
